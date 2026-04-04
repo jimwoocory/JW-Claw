@@ -1,0 +1,276 @@
+{
+  "wizard": {
+    "lastRunAt": "2026-03-27T15:08:57.443Z",
+    "lastRunVersion": "2026.3.24",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "auth": {
+    "profiles": {
+      "aihubmix:default": {
+        "provider": "aihubmix",
+        "mode": "api_key"
+      },
+      "volcengine:default": {
+        "provider": "volcengine",
+        "mode": "api_key"
+      }
+    },
+    "order": {
+      "default": [
+        "aihubmix:default"
+      ],
+      "volcengine": [
+        "volcengine:default"
+      ]
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "volcengine": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/coding/v3",
+        "apiKey": "ed4fbb58-6e46-4aa3-8f3f-cde3a4712f5d",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "doubao-seed-2.0-pro",
+            "name": "doubao-seed-2.0-pro",
+            "contextWindow": 128000
+          }
+        ]
+      },
+      "nvidia": {
+        "baseUrl": "https://integrate.api.nvidia.com/v1",
+        "apiKey": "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",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "nvidia/nemotron-3-super-120b-a12b",
+            "name": "nvidia/nemotron-3-super-120b-a12b",
+            "contextWindow": 128000
+          },
+          {
+            "id": "nvidia/qwen/qwen3.5-397b-a17b",
+            "name": "nvidia/qwen/qwen3.5-397b-a17b",
+            "contextWindow": 128000
+          },
+          {
+            "id": "moonshotai/kimi-k2-instruct",
+            "name": "moonshotai/kimi-k2-instruct",
+            "contextWindow": 128000
+          },
+          {
+            "id": "moonshotai/kimi-k2.5",
+            "name": "moonshotai/kimi-k2.5",
+            "contextWindow": 128000
+          },
+          {
+            "id": "deepseek-ai/deepseek-r1",
+            "name": "deepseek-ai/deepseek-r1",
+            "contextWindow": 128000
+          },
+          {
+            "id": "meta/llama3-70b-instruct",
+            "name": "meta/llama3-70b-instruct",
+            "contextWindow": 8192
+          },
+          {
+            "id": "microsoft/phi-3-mini-128k-instruct",
+            "name": "microsoft/phi-3-mini-128k-instruct",
+            "contextWindow": 128000
+          },
+          {
+            "id": "mistralai/mistral-7b-instruct-v0.3",
+            "name": "mistralai/mistral-7b-instruct-v0.3",
+            "contextWindow": 32768
+          }
+        ]
+      },
+      "aihubmix": {
+        "baseUrl": "https://aihubmix.com",
+        "api": "anthropic-messages",
+        "models": [
+          {
+            "id": "claude-opus-4-6",
+            "name": "claude-opus-4-6",
+            "contextWindow": 128000
+          },
+          {
+            "id": "claude-sonnet-4-5-20250514",
+            "name": "claude-sonnet-4-5-20250514",
+            "contextWindow": 128000
+          },
+          {
+            "id": "gpt-5",
+            "name": "gpt-5",
+            "contextWindow": 128000
+          },
+          {
+            "id": "gpt-5-mini",
+            "name": "gpt-5-mini",
+            "contextWindow": 128000
+          },
+          {
+            "id": "gpt-4.1",
+            "name": "gpt-4.1",
+            "contextWindow": 128000
+          },
+          {
+            "id": "gpt-4o",
+            "name": "gpt-4o",
+            "contextWindow": 128000
+          },
+          {
+            "id": "o3",
+            "name": "o3",
+            "contextWindow": 128000
+          },
+          {
+            "id": "o4-mini",
+            "name": "o4-mini",
+            "contextWindow": 128000
+          },
+          {
+            "id": "DeepSeek-V3",
+            "name": "DeepSeek-V3",
+            "contextWindow": 128000
+          },
+          {
+            "id": "DeepSeek-R1",
+            "name": "DeepSeek-R1",
+            "contextWindow": 128000
+          },
+          {
+            "id": "gemini-2.5-pro",
+            "name": "gemini-2.5-pro",
+            "contextWindow": 128000
+          },
+          {
+            "id": "gemini-2.5-flash",
+            "name": "gemini-2.5-flash",
+            "contextWindow": 128000
+          },
+          {
+            "id": "gemini-3-pro-preview",
+            "name": "gemini-3-pro-preview",
+            "contextWindow": 128000
+          },
+          {
+            "id": "gemini-3-flash-preview",
+            "name": "gemini-3-flash-preview",
+            "contextWindow": 128000
+          },
+          {
+            "id": "Qwen3-235B-A22B-Instruct-2507",
+            "name": "Qwen3-235B-A22B-Instruct-2507",
+            "contextWindow": 128000
+          },
+          {
+            "id": "kimi-k2-0711-preview",
+            "name": "kimi-k2-0711-preview",
+            "contextWindow": 128000
+          },
+          {
+            "id": "qwen3.5-397b-a17b",
+            "name": "qwen3.5-397b-a17b",
+            "contextWindow": 128000
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "volcengine/doubao-seed-2.0-pro"
+      },
+      "workspace": "~/.openclaw/workspace",
+      "sandbox": {
+        "mode": "non-main"
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "workspace": "~/.openclaw/workspace"
+      }
+    ]
+  },
+  "tools": {
+    "profile": "coding"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "eb93ff94c907a286c34e550d55537aaeba5ed1f32d198dcd"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.3.24",
+    "lastTouchedAt": "2026-03-27T15:08:57.459Z"
+  },
+  "plugins": {
+    "load": {
+      "paths": [
+        "~/.openclaw/extensions/memory-lancedb-pro"
+      ]
+    },
+    "allow": [
+      "memory-lancedb-pro"
+    ],
+    "entries": {
+      "memory-lancedb-pro": {
+        "enabled": true,
+        "config": {
+          "embedding": {
+            "provider": "openai-compatible",
+            "apiKey": "sk-tKFerL7qPiogeEU2D74800835543408a9b35Cf5eD76e3839",
+            "model": "text-embedding-3-large",
+            "baseURL": "https://aihubmix.com/v1",
+            "dimensions": 3072
+          },
+          "autoCapture": true,
+          "autoRecall": false,
+          "smartExtraction": true,
+          "extractMinMessages": 2,
+          "extractMaxChars": 8000,
+          "sessionStrategy": "none",
+          "retrieval": {
+            "mode": "hybrid",
+            "candidatePoolSize": 20,
+            "minScore": 0.3,
+            "hardMinScore": 0.35,
+            "rerank": "cross-encoder",
+            "rerankApiKey": "jina_61a30b94542c40eab7506c09781f2100eKH5DAwDUMGdhkDZkNLY1VW0j3Wq",
+            "rerankModel": "jina-reranker-v3",
+            "rerankEndpoint": "https://api.jina.ai/v1/rerank",
+            "rerankProvider": "jina",
+            "filterNoise": true,
+            "recencyHalfLifeDays": 14,
+            "recencyWeight": 0.1
+          }
+        }
+      }
+    },
+    "slots": {
+      "memory": "memory-lancedb-pro"
+    }
+  }
+}

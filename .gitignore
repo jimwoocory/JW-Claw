@@ -1,29 +1,5 @@
 
-# 环境变量和敏感配置
-.env
-.env.local
-.env.*.local
-
-# API 密钥和配置
-openclaw.json
-data/cmd_config.json
-data/mcp_server.json
-data/plugins.json
-data/skills.json
-config.json
-
-# 数据库文件
-data/*.db
-data/*.db-shm
-data/*.db-wal
-data/knowledge_base/
-
-# 日志文件
-*.log
-logs/
-auto_crawler/logs/
-
-# 缓存和临时文件
+# 只排除临时和缓存文件
 __pycache__/
 *.pyc
 *.pyo
@@ -43,14 +19,10 @@ build/
 *~
 .DS_Store
 
-# 数据目录
-data/
-!data/plugins/
-data/plugins/*/__pycache__/
-
-# AstrBot 数据
-.astrbot/
-astrbot.lock
+# 日志文件
+*.log
+logs/
+auto_crawler/logs/
 
 # Docker volumes（通过 volume 挂载，不提交）
 ragflow-data/
