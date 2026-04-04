@@ -1,0 +1,637 @@
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Claude Code Web Demo&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0f0f0f;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid #333;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            color: #888;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab:hover {
+            color: #fff;
+            background: #1a1a1a;
+        }
+
+        .tab.active {
+            color: #ff8e53;
+            border-bottom-color: #ff8e53;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin: 20px 0 10px;
+            color: #ff8e53;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .feature-item {
+            background: #252525;
+            padding: 16px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .feature-info {
+            flex: 1;
+        }
+
+        .feature-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .toggle {
+            position: relative;
+            width: 52px;
+            height: 28px;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #444;
+            transition: .3s;
+            border-radius: 28px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        .toggle input:checked + .toggle-slider {
+            background-color: #ff8e53;
+        }
+
+        .toggle input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+
+        .mode-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .mode-card {
+            background: #252525;
+            padding: 16px;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .mode-card:hover {
+            border-color: #555;
+        }
+
+        .mode-card.active {
+            border-color: #ff8e53;
+            background: #2a1f1a;
+        }
+
+        .mode-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .mode-desc {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .rule-form {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .rule-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            background: #252525;
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .rule-form input:focus {
+            outline: none;
+            border-color: #ff8e53;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: #ff8e53;
+            border: none;
+            border-radius: 6px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #ff6b35;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #444;
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #555;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .rules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .rule-item {
+            background: #252525;
+            padding: 12px 16px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rule-pattern {
+            font-family: monospace;
+            background: #333;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .rule-allow {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .rule-deny {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .test-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .test-form .form-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .test-form input {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px;
+            background: #252525;
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .test-result {
+            background: #252525;
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid #ff8e53;
+        }
+
+        .test-result.allowed {
+            border-left-color: #28a745;
+        }
+
+        .test-result.denied {
+            border-left-color: #dc3545;
+        }
+
+        .tool-demo {
+            background: #252525;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .tool-output {
+            background: #0a0a0a;
+            padding: 16px;
+            border-radius: 6px;
+            font-family: monospace;
+            margin-top: 16px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #28a745;
+            color: #fff;
+        }
+
+        .badge-danger {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;header&gt;
+            &lt;h1&gt;🦞 Claude Code Web Demo&lt;/h1&gt;
+            &lt;p&gt;体验功能标志、权限系统和工具工厂的网页版界面&lt;/p&gt;
+        &lt;/header&gt;
+
+        &lt;div class="tabs"&gt;
+            &lt;button class="tab active" data-tab="features"&gt;功能标志&lt;/button&gt;
+            &lt;button class="tab" data-tab="permissions"&gt;权限系统&lt;/button&gt;
+            &lt;button class="tab" data-tab="tools"&gt;工具系统&lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;div class="tab-content active" id="features"&gt;
+            &lt;div class="card"&gt;
+                &lt;h2&gt;功能标志系统&lt;/h2&gt;
+                &lt;p style="color: #888; margin-bottom: 20px;"&gt;灵活开关各个功能模块&lt;/p&gt;
+                &lt;div class="feature-grid" id="featureFlags"&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class="tab-content" id="permissions"&gt;
+            &lt;div class="card"&gt;
+                &lt;h2&gt;权限模式&lt;/h2&gt;
+                &lt;div class="mode-selector" id="modeSelector"&gt;
+                    &lt;div class="mode-card active" data-mode="default"&gt;
+                        &lt;div class="mode-name"&gt;DEFAULT&lt;/div&gt;
+                        &lt;div class="mode-desc"&gt;每个操作都询问用户&lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="mode-card" data-mode="plan"&gt;
+                        &lt;div class="mode-name"&gt;PLAN&lt;/div&gt;
+                        &lt;div class="mode-desc"&gt;显示执行计划，批量批准&lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="mode-card" data-mode="bypass"&gt;
+                        &lt;div class="mode-name"&gt;BYPASS&lt;/div&gt;
+                        &lt;div class="mode-desc"&gt;自动批准所有操作（危险）&lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="mode-card" data-mode="auto"&gt;
+                        &lt;div class="mode-name"&gt;AUTO&lt;/div&gt;
+                        &lt;div class="mode-desc"&gt;ML 分类器自动决定&lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="card"&gt;
+                &lt;h3&gt;权限规则&lt;/h3&gt;
+                &lt;div class="rule-form"&gt;
+                    &lt;input type="text" id="rulePattern" placeholder="规则模式，如: FileRead(*)"&gt;
+                    &lt;button class="btn" id="addAllowRule"&gt;添加允许规则&lt;/button&gt;
+                    &lt;button class="btn btn-danger" id="addDenyRule"&gt;添加拒绝规则&lt;/button&gt;
+                    &lt;button class="btn btn-secondary" id="clearRules"&gt;清空规则&lt;/button&gt;
+                &lt;/div&gt;
+                &lt;div class="rules-list" id="rulesList"&gt;
+                    &lt;div class="empty-state"&gt;暂无规则&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="card"&gt;
+                &lt;h3&gt;权限测试&lt;/h3&gt;
+                &lt;div class="test-form"&gt;
+                    &lt;div class="form-row"&gt;
+                        &lt;input type="text" id="testToolName" placeholder="工具名称，如: FileRead"&gt;
+                        &lt;input type="text" id="testArgs" placeholder='参数 JSON，如: {"path": "test.txt"}'&gt;
+                        &lt;button class="btn" id="testPermission"&gt;检查权限&lt;/button&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div id="testResult" style="display: none;"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class="tab-content" id="tools"&gt;
+            &lt;div class="card"&gt;
+                &lt;h2&gt;工具工厂系统&lt;/h2&gt;
+                &lt;p style="color: #888; margin-bottom: 20px;"&gt;使用统一的 build_tool 工厂模式创建工具&lt;/p&gt;
+                &lt;div class="tool-demo"&gt;
+                    &lt;h3&gt;测试工具执行&lt;/h3&gt;
+                    &lt;div class="test-form"&gt;
+                        &lt;div class="form-row"&gt;
+                            &lt;input type="text" id="toolName" placeholder="工具名称" value="DemoTool"&gt;
+                            &lt;input type="text" id="toolInput" placeholder='输入 JSON，如: {"name": "OpenClaw"}' value='{"name": "OpenClaw"}'&gt;
+                            &lt;button class="btn" id="executeTool"&gt;执行工具&lt;/button&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="tool-output" id="toolOutput"&gt;等待执行...&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        const API_BASE = '';
+
+        async function fetchAPI(endpoint, options = {}) {
+            const response = await fetch(`${API_BASE}${endpoint}`, {
+                headers: { 'Content-Type': 'application/json' },
+                ...options
+            });
+            return response.json();
+        }
+
+        document.querySelectorAll('.tab').forEach(tab =&gt; {
+            tab.addEventListener('click', () =&gt; {
+                document.querySelectorAll('.tab').forEach(t =&gt; t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c =&gt; c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        async function loadFeatureFlags() {
+            const data = await fetchAPI('/api/feature-flags');
+            const container = document.getElementById('featureFlags');
+            container.innerHTML = '';
+            for (const [name, enabled] of Object.entries(data.flags)) {
+                const item = document.createElement('div');
+                item.className = 'feature-item';
+                item.innerHTML = `
+                    &lt;div class="feature-info"&gt;
+                        &lt;div class="feature-name"&gt;${name}&lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;label class="toggle"&gt;
+                        &lt;input type="checkbox" ${enabled ? 'checked' : ''} data-flag="${name}"&gt;
+                        &lt;span class="toggle-slider"&gt;&lt;/span&gt;
+                    &lt;/label&gt;
+                `;
+                container.appendChild(item);
+            }
+            container.querySelectorAll('input[type="checkbox"]').forEach(cb =&gt; {
+                cb.addEventListener('change', async () =&gt; {
+                    await fetchAPI(`/api/feature-flags/${cb.dataset.flag}`, {
+                        method: 'POST',
+                        body: JSON.stringify({ enabled: cb.checked })
+                    });
+                });
+            });
+        }
+
+        async function loadPermissionMode() {
+            const data = await fetchAPI('/api/permission/mode');
+            document.querySelectorAll('.mode-card').forEach(card =&gt; {
+                card.classList.remove('active');
+                if (card.dataset.mode === data.mode) {
+                    card.classList.add('active');
+                }
+            });
+        }
+
+        async function loadPermissionRules() {
+            const data = await fetchAPI('/api/permission/rules');
+            const container = document.getElementById('rulesList');
+            if (data.rules.length === 0) {
+                container.innerHTML = '&lt;div class="empty-state"&gt;暂无规则&lt;/div&gt;';
+            } else {
+                container.innerHTML = '';
+                data.rules.forEach(rule =&gt; {
+                    const item = document.createElement('div');
+                    item.className = 'rule-item';
+                    item.innerHTML = `
+                        &lt;span class="rule-pattern"&gt;${rule.pattern}&lt;/span&gt;
+                        &lt;span class="${rule.allow ? 'rule-allow' : 'rule-deny'}"&gt;
+                            ${rule.allow ? '✓ 允许' : '✗ 拒绝'}
+                        &lt;/span&gt;
+                    `;
+                    container.appendChild(item);
+                });
+            }
+        }
+
+        document.querySelectorAll('.mode-card').forEach(card =&gt; {
+            card.addEventListener('click', async () =&gt; {
+                await fetchAPI('/api/permission/mode', {
+                    method: 'POST',
+                    body: JSON.stringify({ mode: card.dataset.mode })
+                });
+                await loadPermissionMode();
+            });
+        });
+
+        document.getElementById('addAllowRule').addEventListener('click', async () =&gt; {
+            const pattern = document.getElementById('rulePattern').value;
+            if (pattern) {
+                await fetchAPI('/api/permission/rules', {
+                    method: 'POST',
+                    body: JSON.stringify({ pattern, allow: true })
+                });
+                document.getElementById('rulePattern').value = '';
+                await loadPermissionRules();
+            }
+        });
+
+        document.getElementById('addDenyRule').addEventListener('click', async () =&gt; {
+            const pattern = document.getElementById('rulePattern').value;
+            if (pattern) {
+                await fetchAPI('/api/permission/rules', {
+                    method: 'POST',
+                    body: JSON.stringify({ pattern, allow: false })
+                });
+                document.getElementById('rulePattern').value = '';
+                await loadPermissionRules();
+            }
+        });
+
+        document.getElementById('clearRules').addEventListener('click', async () =&gt; {
+            await fetchAPI('/api/permission/rules/clear', { method: 'POST' });
+            await loadPermissionRules();
+        });
+
+        document.getElementById('testPermission').addEventListener('click', async () =&gt; {
+            const toolName = document.getElementById('testToolName').value;
+            let args = {};
+            try {
+                args = JSON.parse(document.getElementById('testArgs').value || '{}');
+            } catch (e) {}
+            
+            const data = await fetchAPI('/api/permission/check', {
+                method: 'POST',
+                body: JSON.stringify({ tool_name: toolName, args })
+            });
+            
+            const resultDiv = document.getElementById('testResult');
+            resultDiv.style.display = 'block';
+            resultDiv.className = `test-result ${data.allowed ? 'allowed' : 'denied'}`;
+            resultDiv.innerHTML = `
+                &lt;strong&gt;工具:&lt;/strong&gt; ${data.tool_name}&lt;br&gt;
+                &lt;strong&gt;参数:&lt;/strong&gt; ${JSON.stringify(data.args)}&lt;br&gt;
+                &lt;strong&gt;结果:&lt;/strong&gt; 
+                &lt;span class="badge ${data.allowed ? 'badge-success' : 'badge-danger'}"&gt;
+                    ${data.allowed ? '允许' : '拒绝'}
+                &lt;/span&gt;
+            `;
+        });
+
+        document.getElementById('executeTool').addEventListener('click', async () =&gt; {
+            const toolName = document.getElementById('toolName').value;
+            let input = {};
+            try {
+                input = JSON.parse(document.getElementById('toolInput').value || '{}');
+            } catch (e) {}
+            
+            const outputDiv = document.getElementById('toolOutput');
+            outputDiv.textContent = '执行中...';
+            
+            const data = await fetchAPI('/api/tools/test', {
+                method: 'POST',
+                body: JSON.stringify({ tool_name: toolName, input })
+            });
+            
+            outputDiv.textContent = data.result;
+        });
+
+        loadFeatureFlags();
+        loadPermissionMode();
+        loadPermissionRules();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+

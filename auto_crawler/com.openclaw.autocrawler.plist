@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.openclaw.autocrawler</string>
+    
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/dianchi/Openclaw/auto_crawler/scheduler.py</string>
+    </array>
+    
+    <key>RunAtLoad</key>
+    <true/>
+    
+    <key>KeepAlive</key>
+    <true/>
+    
+    <key>StandardOutPath</key>
+    <string>/Users/dianchi/Openclaw/auto_crawler/logs/scheduler_stdout.log</string>
+    
+    <key>StandardErrorPath</key>
+    <string>/Users/dianchi/Openclaw/auto_crawler/logs/scheduler_stderr.log</string>
+    
+    <key>WorkingDirectory</key>
+    <string>/Users/dianchi/Openclaw/auto_crawler</string>
+</dict>
+</plist>

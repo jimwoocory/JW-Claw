@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龙虾工作室 - Lobster Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🦞 龙虾工作室</h1>
+            <div class="status-badge" id="statusBadge">待机中</div>
+        </div>
+
+        <div class="studio">
+            <div class="room">
+                <div class="wall"></div>
+                <div class="floor"></div>
+                
+                <div class="sofa-area">
+                    <div class="sofa"></div>
+                    <div class="coffee-table"></div>
+                </div>
+
+                <div class="work-area">
+                    <div class="desk"></div>
+                    <div class="monitor"></div>
+                    <div class="keyboard"></div>
+                </div>
+
+                <div class="lobster" id="lobster">
+                    <div class="lobster-body"></div>
+                    <div class="lobster-claw left"></div>
+                    <div class="lobster-claw right"></div>
+                    <div class="lobster-eye left"></div>
+                    <div class="lobster-eye right"></div>
+                    <div class="lobster-legs"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <div class="info-item">
+                <span class="label">当前状态：</span>
+                <span class="value" id="currentState">摸鱼中 🛋️</span>
+            </div>
+            <div class="info-item">
+                <span class="label">今日任务：</span>
+                <span class="value" id="taskCount">0</span>
+            </div>
+            <div class="info-item">
+                <span class="label">运行时间：</span>
+                <span class="value" id="uptime">00:00:00</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="btnWork">开始工作 💻</button>
+            <button class="btn" id="btnRelax">休息一下 ☕</button>
+            <button class="btn" id="btnBug">遇到 Bug 🐛</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>推荐 MCP 服务器清单</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #f5576c;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        h2 {
+            color: #f093fb;
+            margin: 30px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #f5576c;
+            font-size: 1.6em;
+        }
+        h3 {
+            color: #555;
+            margin: 20px 0 10px;
+            font-size: 1.3em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #fff5f7;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .priority-high {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+        }
+        .priority-medium {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+        }
+        .priority-low {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+        }
+        .section {
+            background: #fafbfc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9em;
+        }
+        .code-block code {
+            color: #a6e22e;
+        }
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+        .badge-high {
+            background: #ffebee;
+            color: #c62828;
+        }
+        .badge-medium {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        .badge-low {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .note {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .note strong {
+            color: #1565c0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            color: #666;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            table {
+                font-size: 0.85em;
+            }
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 推荐 MCP 服务器清单</h1>
+        <p class="subtitle">Openclaw 项目推荐安装和使用的 MCP 服务</p>
+
+        <div class="note">
+            <strong>💡 提示：</strong> 以下 MCP 服务器可以大大提升 AI 的能力，建议根据需求选择安装。
+        </div>
+
+        <h2>🎯 优先级推荐</h2>
+
+        <div class="section priority-high">
+            <h3>🔴 高优先级（日常必备）</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>优先级</th>
+                        <th>MCP 服务器</th>
+                        <th>功能描述</th>
+                        <th>适用场景</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-high">1</span></td>
+                        <td><strong>filesystem</strong></td>
+                        <td>读取、写入、编辑本地文件</td>
+                        <td>日常开发、文件管理</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-high">2</span></td>
+                        <td><strong>brave-search</strong></td>
+                        <td>Brave 搜索引擎</td>
+                        <td>网络搜索</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-high">3</span></td>
+                        <td><strong>sequential-thinking</strong></td>
+                        <td>分步思考、推理</td>
+                        <td>复杂问题解决</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section priority-medium">
+            <h3>🟡 中优先级（开发必备）</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>优先级</th>
+                        <th>MCP 服务器</th>
+                        <th>功能描述</th>
+                        <th>适用场景</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-medium">4</span></td>
+                        <td><strong>github</strong></td>
+                        <td>GitHub API 集成</td>
+                        <td>代码仓库管理、Issue 管理</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-medium">5</span></td>
+                        <td><strong>puppeteer</strong></td>
+                        <td>控制 Chrome/Edge 浏览器</td>
+                        <td>网页抓取、自动化测试</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-medium">6</span></td>
+                        <td><strong>memory</strong></td>
+                        <td>长期记忆存储</td>
+                        <td>对话上下文保存</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section priority-low">
+            <h3>🟢 低优先级（按需选择）</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>优先级</th>
+                        <th>MCP 服务器</th>
+                        <th>功能描述</th>
+                        <th>适用场景</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-low">7</span></td>
+                        <td><strong>postgres/mysql</strong></td>
+                        <td>数据库操作</td>
+                        <td>关系型数据库</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-low">8</span></td>
+                        <td><strong>slack/discord</strong></td>
+                        <td>消息通知</td>
+                        <td>团队协作、社区交流</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-low">9</span></td>
+                        <td><strong>aws/gcp/azure</strong></td>
+                        <td>云服务集成</td>
+                        <td>云资源管理</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>📚 完整分类清单</h2>
+
+        <h3>1️⃣ 文件系统类</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>MCP 服务器</th>
+                    <th>功能描述</th>
+                    <th>适用场景</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>filesystem</strong></td>
+                    <td>读取、写入、编辑本地文件</td>
+                    <td>日常开发、文件管理</td>
+                </tr>
+                <tr>
+                    <td><strong>brave-search</strong></td>
+                    <td>Brave 搜索引擎</td>
+                    <td>网络搜索</td>
+                </tr>
+                <tr>
+                    <td><strong>sequential-thinking</strong></td>
+                    <td>分步思考、推理</td>
+                    <td>复杂问题解决</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>2️⃣ 浏览器自动化类</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>MCP 服务器</th>
+                    <th>功能描述</th>
+                    <th>适用场景</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>puppeteer</strong></td>
+                    <td>控制 Chrome/Edge 浏览器</td>
+                    <td>网页抓取、自动化测试</td>
+                </tr>
+                <tr>
+                    <td><strong>playwright</strong></td>
+                    <td>多浏览器自动化（Chrome、Firefox、Safari）</td>
+                    <td>跨浏览器测试</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>3️⃣ 开发工具类</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>MCP 服务器</th>
+                    <th>功能描述</th>
+                    <th>适用场景</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>github</strong></td>
+                    <td>GitHub API 集成</td>
+                    <td>代码仓库管理、Issue 管理</td>
+                </tr>
+                <tr>
+                    <td><strong>git</strong></td>
+                    <td>Git 命令执行</td>
+                    <td>版本控制</td>
+                </tr>
+                <tr>
+                    <td><strong>docker</strong></td>
+                    <td>Docker 容器管理</td>
+                    <td>容器编排</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>4️⃣ 数据库类</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>MCP 服务器</th>
+                    <th>功能描述</th>
+                    <th>适用场景</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>postgres</strong></td>
+                    <td>PostgreSQL 数据库操作</td>
+                    <td>关系型数据库</td>
+                </tr>
+                <tr>
+                    <td><strong>mysql</strong></td>
+                    <td>MySQL 数据库操作</td>
+                    <td>关系型数据库</td>
+                </tr>
+                <tr>
+                    <td><strong>sqlite</strong></td>
+                    <td>SQLite 数据库操作</td>
+                    <td>轻量级数据库</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>5️⃣ 云服务类</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>MCP 服务器</th>
+                    <th>功能描述</th>
+                    <th>适用场景</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>aws</strong></td>
+                    <td>AWS 服务集成</td>
+                    <td>云资源管理</td>
+                </tr>
+                <tr>
+                    <td><strong>gcp</strong></td>
+                    <td>Google Cloud 服务集成</td>
+                    <td>云资源管理</td>
+                </tr>
+                <tr>
+                    <td><strong>azure</strong></td>
+                    <td>Azure 服务集成</td>
+                    <td>云资源管理</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>6️⃣ 实用工具类</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>MCP 服务器</th>
+                    <th>功能描述</th>
+                    <th>适用场景</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>memory</strong></td>
+                    <td>长期记忆存储</td>
+                    <td>对话上下文保存</td>
+                </tr>
+                <tr>
+                    <td><strong>slack</strong></td>
+                    <td>Slack 消息发送</td>
+                    <td>团队协作</td>
+                </tr>
+                <tr>
+                    <td><strong>discord</strong></td>
+                    <td>Discord 消息发送</td>
+                    <td>社区交流</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>📦 安装方式示例</h2>
+
+        <div class="section">
+            <h3>使用 npm 安装（Node.js 项目）</h3>
+            <div class="code-block"><code># 安装文件系统 MCP
+npm install @modelcontextprotocol/server-filesystem
+
+# 安装 Brave 搜索 MCP
+npm install @modelcontextprotocol/server-brave-search
+
+# 安装 Puppeteer MCP
+npm install @modelcontextprotocol/server-puppeteer
+
+# 安装 GitHub MCP
+npm install @modelcontextprotocol/server-github</code></div>
+        </div>
+
+        <div class="section">
+            <h3>RAGFlow 自带的 MCP 服务器（已在你的项目中）</h3>
+            <div class="code-block"><code>cd /Users/dianchi/Openclaw/ragflow
+
+# Self-host 模式
+uv run mcp/server/server.py --host=127.0.0.1 --port=9382 \
+    --base-url=http://127.0.0.1:9380 \
+    --mode=self-host --api-key=你的API密钥
+
+# Host 模式
+uv run mcp/server/server.py --host=127.0.0.1 --port=9382 \
+    --base-url=http://127.0.0.1:9380 \
+    --mode=host</code></div>
+        </div>
+
+        <div class="section">
+            <h3>配置到 Openclaw</h3>
+            <p>安装后，需要在 <code>data/mcp_server.json</code> 中配置：</p>
+            <div class="code-block"><code>{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/path/to/your/workspace"
+      ]
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search"
+      ]
+    },
+    "ragflow": {
+      "command": "uv",
+      "args": [
+        "run",
+        "mcp/server/server.py",
+        "--mode=self-host",
+        "--api-key=你的API密钥"
+      ],
+      "cwd": "/Users/dianchi/Openclaw/ragflow"
+    }
+  }
+}</code></div>
+        </div>
+
+        <h2>💡 快速开始建议</h2>
+
+        <div class="section">
+            <h3>第一步：启动 RAGFlow MCP 服务器</h3>
+            <p>你的项目已经有 RAGFlow MCP 服务器了，先启动它：</p>
+            <div class="code-block"><code>cd /Users/dianchi/Openclaw/ragflow
+
+# 获取 RAGFlow API 密钥后启动
+uv run mcp/server/server.py --mode=self-host --api-key=ragflow-xxxxx</code></div>
+        </div>
+
+        <div class="section">
+            <h3>第二步：安装文件系统 MCP</h3>
+            <p>这是最常用的 MCP，可以让 AI 读写文件：</p>
+            <div class="code-block"><code>npm install -g @modelcontextprotocol/server-filesystem</code></div>
+        </div>
+
+        <div class="section">
+            <h3>第三步：安装 Brave 搜索 MCP</h3>
+            <p>让 AI 可以搜索网络：</p>
+            <div class="code-block"><code>npm install -g @modelcontextprotocol/server-brave-search</code></div>
+        </div>
+
+        <div class="note">
+            <strong>📝 注意：</strong> 具体的安装和配置方式可能因 MCP 服务器而异，请参考每个 MCP 服务器的官方文档。
+        </div>
+
+        <div class="footer">
+            <p>📅 生成时间：2026年4月1日</p>
+            <p>📁 项目路径：/Users/dianchi/Openclaw</p>
+        </div>
+    </div>
+</body>
+</html>

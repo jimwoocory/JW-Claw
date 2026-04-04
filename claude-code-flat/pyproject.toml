@@ -1,0 +1,57 @@
+
+[project]
+name = "claude-code-flat"
+version = "0.1.0"
+description = "Claude Code 的开源平替实现"
+readme = "README.md"
+requires-python = "&gt;=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "OpenClaw Team"}
+]
+keywords = ["ai", "agent", "claude", "coding"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "openai&gt;=1.0.0",
+    "anthropic&gt;=0.20.0",
+    "pydantic&gt;=2.0.0",
+    "click&gt;=8.0.0",
+    "rich&gt;=13.0.0",
+    "pyyaml&gt;=6.0.0",
+    "python-dotenv&gt;=1.0.0",
+    "aiohttp&gt;=3.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest&gt;=7.0.0",
+    "pytest-asyncio&gt;=0.21.0",
+    "black&gt;=23.0.0",
+    "mypy&gt;=1.0.0",
+]
+
+[project.scripts]
+claude-flat = "claude_flat.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+

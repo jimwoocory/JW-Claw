@@ -1,0 +1,452 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;AstrBot 推广团队使用指南&lt;/title&gt;
+    &lt;style&gt;
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.8;
+            color: #333;
+        }
+        h1, h2, h3, h4 {
+            color: #2c3e50;
+            margin-top: 2em;
+            margin-bottom: 0.5em;
+        }
+        h1 {
+            font-size: 2.5em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            font-size: 1.8em;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+        }
+        h3 {
+            font-size: 1.4em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            margin-left: 0;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        ul, ol {
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .toc {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .toc h3 {
+            margin-top: 0;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    <h1 id="astrbot">AstrBot 推广团队使用指南</h1>
+<p>&gt; 企业版 · 推广团队专用操作手册</p>
+<hr />
+<h2 id="_1">目录</h2>
+<ul>
+<li><a href="#快速开始">快速开始</a></li>
+<li><a href="#ocli-指令大全">/ocli 指令大全</a></li>
+<li><a href="#获取国内平台资讯">获取国内平台资讯</a></li>
+<li><a href="#clawteam-多agent协作">ClawTeam 多Agent协作</a></li>
+<li><a href="#推广技能使用">推广技能使用</a></li>
+<li><a href="#常见问题">常见问题</a></li>
+<li><a href="#使用误区">使用误区</a></li>
+</ul>
+<hr />
+<h2 id="_2">快速开始</h2>
+<h3 id="_3">启动机器人</h3>
+<p>打开终端，运行：</p>
+<p><code>bash
+cd /Users/dianchi/Openclaw
+astrbot</code></p>
+<h3 id="qq">在 QQ 群使用</h3>
+<p>直接 @机器人 或私聊发送指令：</p>
+<p><code>@癫池1号 /ocli_list</code></p>
+<hr />
+<h2 id="ocli">/ocli 指令大全</h2>
+<h3 id="_4">快捷命令表</h3>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>功能</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/ocli</code></td>
+<td>显示帮助</td>
+<td><code>/ocli</code></td>
+</tr>
+<tr>
+<td><code>/ocli_list</code></td>
+<td>列出所有命令</td>
+<td><code>/ocli_list</code></td>
+</tr>
+<tr>
+<td><code>/ocli_news [条数]</code></td>
+<td>获取 Google News 新闻</td>
+<td><code>/ocli_news 10</code></td>
+</tr>
+<tr>
+<td><code>/ocli_google [关键词]</code></td>
+<td>Google 搜索</td>
+<td><code>/ocli_google 新能源汽车</code></td>
+</tr>
+<tr>
+<td><code>/ocli_wiki [关键词]</code></td>
+<td>Wikipedia 搜索</td>
+<td><code>/ocli_wiki 比亚迪</code></td>
+</tr>
+<tr>
+<td><code>/ocli_hn [条数]</code></td>
+<td>Hacker News 热门</td>
+<td><code>/ocli_hn 5</code></td>
+</tr>
+<tr>
+<td><code>/ocli_imdb_top</code></td>
+<td>IMDb Top 250</td>
+<td><code>/ocli_imdb_top</code></td>
+</tr>
+<tr>
+<td><code>/ocli [命令]</code></td>
+<td>执行任意 OpenCLI 命令</td>
+<td><code>/ocli google news</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_5">获取国内平台资讯</h2>
+<h3 id="_6">小红书、知乎、抖音等平台</h3>
+<p><strong>重要提示</strong>：获取小红书、哔哩哔哩、知乎、微博等国内平台内容，需要先安装 <strong>OpenCLI Browser Bridge</strong> 浏览器扩展。</p>
+<h4 id="_7">使用方式</h4>
+<p>在 QQ 里直接描述需求，AI 会自动调用相应技能获取资讯：</p>
+<p><code>@癫池1号 帮我看看小红书上最近新能源汽车的热门笔记</code></p>
+<p><code>@癫池1号 搜索知乎上关于比亚迪仰望的讨论</code></p>
+<p><code>@癫池1号 看看抖音上最近车企的热门视频</code></p>
+<p><code>@癫池1号 微博上今天车企有什么热搜话题</code></p>
+<h4 id="_8">获取国内新闻热点示例</h4>
+<p><code>@癫池1号 /ocli_google 国内车企最新动态 小红书</code></p>
+<p><code>@癫池1号 /ocli_google 新能源汽车销量 知乎</code></p>
+<p><code>@癫池1号 /ocli_google 比亚迪最新发布会 抖音</code></p>
+<h4 id="ai">组合使用：先获取资讯，再让 AI 分析</h4>
+<p><code>@癫池1号 帮我收集今天小红书上新能源汽车的热门内容</code></p>
+<p>等返回后，再问：</p>
+<p><code>@癫池1号 根据以上内容，总结一下今天小红书上车企的热门话题和趋势</code></p>
+<hr />
+<h2 id="clawteam-agent">ClawTeam 多Agent协作</h2>
+<h3 id="clawteam">什么是 ClawTeam？</h3>
+<p>ClawTeam 是一个多智能体协作系统，可以让多个 AI 机器人组成团队，并行完成复杂的推广任务。</p>
+<h3 id="clawteam_1">何时使用 ClawTeam？</h3>
+<ul>
+<li>需要同时收集多个平台的资讯（小红书+知乎+抖音）</li>
+<li>需要同时进行多项任务（数据收集+文案撰写+图片设计）</li>
+<li>需要更高效地完成大型推广项目</li>
+</ul>
+<h3 id="qq-clawteam">如何在 QQ 中使用 ClawTeam</h3>
+<p>直接描述需求，AI 会自动调用 ClawTeam：</p>
+<p><code>@癫池1号 创建一个推广团队，帮我完成：
+1. 收集小红书、知乎、抖音上的新能源汽车热点
+2. 写一篇推广文案
+3. 设计一份社交媒体图片</code></p>
+<h3 id="clawteam_2">ClawTeam 使用示例</h3>
+<h4 id="_9">示例一：多平台资讯收集</h4>
+<p><code>@癫池1号 用 clawteam 创建一个团队，同时收集：
+- 小红书上的热门汽车笔记
+- 知乎上的行业讨论
+- 微博上的热搜话题
+- 抖音上的热门视频</code></p>
+<h4 id="_10">示例二：完整推广方案</h4>
+<p><code>@癫池1号 用 clawteam 组建推广团队，完成：
+1. 市场分析（负责人：分析师）
+2. 文案撰写（负责人：文案）
+3. 图片设计（负责人：设计师）
+4. KOL 名单筛选（负责人：媒介）</code></p>
+<h3 id="clawteam_3">监控 ClawTeam 进度</h3>
+<p><code>@癫池1号 查看一下 clawteam 的进度</code></p>
+<hr />
+<h2 id="_11">推广技能使用</h2>
+<h3 id="_12">品牌推广策划</h3>
+<p>直接在 QQ 里描述需求：</p>
+<p><code>@癫池1号 帮我制定一份新能源汽车的季度推广方案</code></p>
+<p>AI 会自动调用品牌推广技能，输出完整方案，包括：
+- 品牌定位分析
+- 目标受众画像
+- 推广渠道规划
+- 内容营销策划
+- KOL 合作方案
+- 效果评估体系</p>
+<h3 id="_13">内容日历规划</h3>
+<p><code>@癫池1号 帮我规划一下下个月的品牌推广内容日历</code></p>
+<p>输出内容包括：
+- 每周主题
+- 各平台内容安排
+- 关键节点（节日、热点）
+- 内容类型组合</p>
+<h3 id="_14">公关传播</h3>
+<p><code>@癫池1号 帮我写一篇关于新车发布的新闻稿</code></p>
+<p>AI 会调用 PR 管理技能，输出：
+- 新闻稿标题（多个版本）
+- 标准 5W1H 导语
+- 主体内容
+- 配套材料建议</p>
+<h3 id="_15">市场分析报告</h3>
+<p><code>@癫池1号 分析一下当前新能源汽车市场的竞争格局</code></p>
+<hr />
+<h2 id="_16">常见问题</h2>
+<h3 id="q">Q: 机器人不回复怎么办？</h3>
+<p><strong>可能原因：</strong></p>
+<ol>
+<li><strong>AstrBot 进程没运行</strong></li>
+<li>检查终端是否在运行 <code>astrbot</code> 命令</li>
+<li>
+<p>如果没有，重新启动</p>
+</li>
+<li>
+<p><strong>网络问题</strong></p>
+</li>
+<li>检查服务器网络连接</li>
+<li>
+<p>确认 API 接口可访问</p>
+</li>
+<li>
+<p><strong>指令格式错误</strong></p>
+</li>
+<li>确认命令拼写正确（如 <code>/ocli</code> 不是 <code>/oc</code>）</li>
+<li>
+<p>参数之间用空格分隔</p>
+</li>
+<li>
+<p><strong>OpenCLI 未安装</strong></p>
+</li>
+<li>提示：<code>⚠️ OpenCLI 未安装</code></li>
+<li>解决：联系技术人员安装</li>
+</ol>
+<h3 id="q_1">Q: 小红书/知乎内容获取失败？</h3>
+<p><strong>可能原因：</strong></p>
+<ol>
+<li><strong>未安装浏览器扩展</strong></li>
+<li>需要安装 OpenCLI Browser Bridge 扩展</li>
+<li>
+<p>解决：联系技术人员配置</p>
+</li>
+<li>
+<p><strong>需要登录</strong></p>
+</li>
+<li>某些平台需要先登录才能访问</li>
+<li>解决：在浏览器中先登录对应平台</li>
+</ol>
+<h3 id="q-ocli">Q: /ocli 命令返回错误？</h3>
+<p><strong>可能原因：</strong></p>
+<ol>
+<li><strong>OpenCLI Daemon 未运行</strong></li>
+<li>提示：<code>⚠️ OpenCLI Daemon 未运行</code></li>
+<li>
+<p>解决：联系技术人员启动 daemon</p>
+</li>
+<li>
+<p><strong>命令执行超时</strong></p>
+</li>
+<li>网络较慢或 API 响应慢</li>
+<li>
+<p>解决：稍后重试，或减少请求条数</p>
+</li>
+<li>
+<p><strong>输出过长被截断</strong></p>
+</li>
+<li>提示：<code>... (输出过长，已截断)</code></li>
+<li>解决：这是正常现象，关键信息已显示</li>
+</ol>
+<h3 id="q_2">Q: 新闻不够新或不够精准？</h3>
+<p><strong>可能原因：</strong></p>
+<ol>
+<li><strong>使用了 /ocli_news 而不是 /ocli_google</strong></li>
+<li><code>/ocli_news</code> 是通用头条</li>
+<li>
+<p>建议用 <code>/ocli_google 关键词</code> 精准搜索</p>
+</li>
+<li>
+<p><strong>关键词不够具体</strong></p>
+</li>
+<li>不好：<code>汽车</code></li>
+<li>
+<p>好：<code>2026年4月国内新能源汽车销量</code></p>
+</li>
+<li>
+<p><strong>时间范围未指定</strong></p>
+</li>
+<li>建议加上时间：<code>最新</code>、<code>2026年4月</code>等</li>
+</ol>
+<h3 id="q-ai">Q: AI 回答太啰嗦或太简略？</h3>
+<p><strong>调整方法：</strong></p>
+<p>在问题中明确要求：</p>
+<p><code>@癫池1号 简洁总结一下今天的车企新闻，不超过300字</code></p>
+<p><code>@癫池1号 详细分析这个推广方案，包括预算分配和时间安排</code></p>
+<hr />
+<h2 id="_17">使用误区</h2>
+<h3 id="ocli_news-ocli_google">❌ 误区一：过度依赖 /ocli_news，不用 /ocli_google</h3>
+<p><strong>错误做法：</strong>
+<code>@癫池1号 /ocli_news 10
+（拿到通用新闻，不够精准）</code></p>
+<p><strong>正确做法：</strong>
+<code>@癫池1号 /ocli_google 2026年4月比亚迪销量
+（精准搜索，结果更相关）</code></p>
+<h3 id="_18">❌ 误区二：指令太简短，信息不充分</h3>
+<p><strong>错误做法：</strong>
+<code>@癫池1号 写个推广方案</code></p>
+<p><strong>正确做法：</strong>
+<code>@癫池1号 帮我制定一份新能源汽车的季度推广方案，
+目标是提升品牌知名度，预算50万，
+重点在小红书和抖音投放</code></p>
+<h3 id="_19">❌ 误区三：一次性要太多内容，超过处理能力</h3>
+<p><strong>错误做法：</strong>
+<code>@癫池1号 /ocli_news 50
+（返回内容过长，被截断）</code></p>
+<p><strong>正确做法：</strong>
+<code>@癫池1号 /ocli_news 10
+（分多次获取，或用 /ocli_google 精准搜索）</code></p>
+<h3 id="ai-ocli-raw">❌ 误区四：忘记结合 AI 分析，只用 /ocli 拿 raw 数据</h3>
+<p><strong>错误做法：</strong>
+<code>@癫池1号 /ocli_news 10
+（只拿到新闻列表，没有分析）</code></p>
+<p><strong>正确做法：</strong>
+```
+@癫池1号 /ocli_news 10</p>
+<p>（等新闻返回后）</p>
+<p>@癫池1号 根据以上新闻，总结车企行业热点
+```</p>
+<h3 id="_20">❌ 误区五：不指定人格，用默认通用模式</h3>
+<p><strong>错误做法：</strong>
+<code>@癫池1号 写个新闻稿
+（用通用模式写，不够专业）</code></p>
+<p><strong>正确做法：</strong>
+```
+@癫池1号 /persona 品牌营销专家</p>
+<p>@癫池1号 写一篇新车发布的新闻稿
+```</p>
+<h3 id="clawteam-agent_1">❌ 误区六：不知道用 ClawTeam，复杂任务单个 Agent 扛</h3>
+<p><strong>错误做法：</strong>
+<code>@癫池1号 帮我同时收集小红书、知乎、抖音的热点，
+然后写文案，再设计图片
+（单个 Agent 处理太慢，容易超时）</code></p>
+<p><strong>正确做法：</strong>
+<code>@癫池1号 用 clawteam 创建一个推广团队，分配任务：
+- Agent1：收集小红书热点
+- Agent2：收集知乎讨论
+- Agent3：收集抖音视频
+- Agent4：撰写推广文案
+- Agent5：设计社交媒体素材</code></p>
+<hr />
+<h2 id="_21">最佳实践总结</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>推荐做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>获取国内资讯</td>
+<td>直接描述平台需求，如「帮我看看小红书上的热门」</td>
+</tr>
+<tr>
+<td>获取行业新闻</td>
+<td><code>/ocli_google 2026年4月新能源汽车热点</code></td>
+</tr>
+<tr>
+<td>制定推广方案</td>
+<td>详细描述目标、预算、周期</td>
+</tr>
+<tr>
+<td>复杂多任务</td>
+<td>用 <code>clawteam</code> 创建多 Agent 团队</td>
+</tr>
+<tr>
+<td>写新闻稿/文案</td>
+<td>先切换到品牌营销人格</td>
+</tr>
+<tr>
+<td>分析数据</td>
+<td>先拿数据，再让 AI 总结分析</td>
+</tr>
+<tr>
+<td>遇到问题</td>
+<td>检查：1. 机器人在运行？2. 指令正确？3. 网络正常？</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_22">技术支持</h2>
+<p>遇到问题请联系：
+- 技术负责人：癫池
+- 支持时间：工作日 9:00-18:00</p>
+<hr />
+<p><strong>文档版本</strong>：v3.0<br />
+<strong>最后更新</strong>：2026年4月</p>
+&lt;/body&gt;
+&lt;/html&gt;

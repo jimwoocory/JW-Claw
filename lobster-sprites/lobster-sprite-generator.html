@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龙虾精灵图生成器</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1a1a2e;
+            color: #00ff9d;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            margin-bottom: 30px;
+        }
+        .controls {
+            margin: 20px 0;
+        }
+        button {
+            background: #00b8ff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #0088cc;
+        }
+        canvas {
+            border: 2px solid #4a4a6a;
+            margin: 10px;
+            image-rendering: pixelated;
+        }
+        .preview-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #0f0f23;
+            border-radius: 10px;
+        }
+        .preview-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #ff00aa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🦞 龙虾精灵图生成器</h1>
+        
+        <div class="controls">
+            <button onclick="generateAllSprites()">生成所有精灵图</button>
+            <button onclick="downloadSpriteSheet()">下载精灵图</button>
+        </div>
+
+        <div class="preview-section">
+            <div class="preview-title">待机动画 (Idle) - 30帧</div>
+            <canvas id="idle-canvas" width="3840" height="128"></canvas>
+            <div id="idle-preview"></div>
+        </div>
+
+        <div class="preview-section">
+            <div class="preview-title">工作动画 (Working) - 192帧</div>
+            <canvas id="working-canvas" width="44160" height="144"></canvas>
+            <div id="working-preview"></div>
+        </div>
+
+        <div class="preview-section">
+            <div class="preview-title">沙发动画 (Sofa) - 48帧</div>
+            <canvas id="sofa-canvas" width="12288" height="256"></canvas>
+            <div id="sofa-preview"></div>
+        </div>
+
+        <div class="preview-section">
+            <div class="preview-title">Bug动画 - 96帧</div>
+            <canvas id="bug-canvas" width="17280" height="180"></canvas>
+            <div id="bug-preview"></div>
+        </div>
+    </div>
+
+    <script src="lobster-sprite-generator.js"></script>
+</body>
+</html>

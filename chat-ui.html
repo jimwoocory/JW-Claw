@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenClaw - 简洁聊天</title>
+<style>
+  :root {
+    --bg: #0b0c0e;
+    --surface: #151718;
+    --surface2: #1e2023;
+    --border: rgba(255,255,255,0.08);
+    --text: #e8e6e3;
+    --text-muted: #8b8c89;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --user-bg: #1e3a5f;
+    --assistant-bg: #1e2023;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    max-width: 850px;
+    margin: 0 auto;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border-radius: 10px;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 18px;
+  }
+  .title { font-size: 16px; font-weight: 600; }
+
+  .chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .msg {
+    display: flex;
+    gap: 12px;
+    animation: fadeIn 0.2s ease-out;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } }
+
+  .avatar {
+    width: 36px; height: 36px; border-radius: 12px;
+    flex-shrink: 0; display: grid; place-items: center;
+    font-weight: 700; font-size: 16px;
+  }
+  .avatar.user { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .avatar.assistant { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+
+  .bubble {
+    max-width: 700px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .bubble.user {
+    background: var(--user-bg);
+    border-bottom-right-radius: 4px;
+  }
+  .bubble.assistant {
+    background: var(--assistant-bg);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+  }
+
+  .bubble pre {
+    background: #0b0c0e;
+    padding: 12px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 10px 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 13px;
+  }
+  .bubble code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 0.92em;
+    background: rgba(0,0,0,0.3);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .bubble pre code { background: none; padding: 0; }
+
+  .empty {
+    flex: 1;
+    display: grid; place-items: center;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .empty-icon {
+    width: 64px; height: 64px; border-radius: 20px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    display: grid; place-items: center;
+    margin: 0 auto 16px;
+    font-size: 28px; font-weight: 800;
+  }
+  .empty h2 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+
+  .input-wrap {
+    padding: 16px 20px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .input-box {
+    display: flex; gap: 10px; align-items: flex-end;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px;
+  }
+  .input-box:focus-within { border-color: rgba(59,130,246,0.5); }
+  textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    resize: none;
+    max-height: 160px;
+    line-height: 1.5;
+  }
+  textarea::placeholder { color: var(--text-muted); }
+  .send-btn {
+    width: 40px; height: 40px;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: background 0.15s, transform 0.08s;
+    flex-shrink: 0;
+  }
+  .send-btn:hover { background: var(--accent-hover); }
+  .send-btn:active { transform: translateY(1px); }
+  .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .send-btn svg { width: 20px; height: 20px; }
+
+  .typing {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 0 0 12px 68px;
+  }
+  .typing.active { display: flex; }
+  .dots {
+    display: flex; gap: 4px;
+  }
+  .dots span {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--text-muted);
+    animation: bounce 1.2s infinite ease-in-out;
+  }
+  .dots span:nth-child(2) { animation-delay: 0.15s; }
+  .dots span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes bounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="logo">C</div>
+    <div class="title">OpenClaw 简洁聊天</div>
+  </div>
+
+  <div class="chat" id="chat">
+    <div class="empty" id="emptyState">
+      <div class="empty-icon">C</div>
+      <h2>开始聊天</h2>
+      <p>输入消息，与 OpenClaw 智能体对话</p>
+    </div>
+  </div>
+
+  <div class="typing" id="typing">
+    <div class="dots">
+      <span></span><span></span><span></span>
+    </div>
+    <span style="color: var(--text-muted); font-size: 14px;">正在思考...</span>
+  </div>
+
+  <div class="input-wrap">
+    <div class="input-box">
+      <textarea id="input" rows="1" placeholder="输入消息... (Shift+Enter 换行)"></textarea>
+      <button class="send-btn" id="sendBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const chatEl = document.getElementById('chat');
+  const inputEl = document.getElementById('input');
+  const sendBtn = document.getElementById('sendBtn');
+  const emptyState = document.getElementById('emptyState');
+  const typing = document.getElementById('typing');
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderMarkdownBasic(text) {
+    let html = escapeHtml(text);
+    html = html.replace(/```([\s\S]*?)```/g, (_, code) => `<pre><code>${code.trim()}</code></pre>`);
+    html = html.replace(/`([^`]+)`/g, (_, code) => `<code>${code}</code>`);
+    html = html.replace(/\n/g, '<br>');
+    return html;
+  }
+
+  function addMessage(role, content) {
+    if (emptyState) emptyState.remove();
+
+    const div = document.createElement('div');
+    div.className = 'msg';
+    div.innerHTML = `
+      <div class="avatar ${role}">${role === 'user' ? 'U' : 'A'}</div>
+      <div class="bubble ${role}">${renderMarkdownBasic(content)}</div>
+    `;
+    div.dataset.role = role;
+    chatEl.appendChild(div);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  function autoResize() {
+    inputEl.style.height = 'auto';
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 160) + 'px';
+  }
+
+  async function send() {
+    const text = inputEl.value.trim();
+    if (!text) return;
+
+    inputEl.value = '';
+    autoResize();
+    addMessage('user', text);
+    typing.classList.add('active');
+    sendBtn.disabled = true;
+
+    try {
+      const resp = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await resp.json();
+      addMessage('assistant', data.reply);
+    } catch (e) {
+      addMessage('assistant', '错误: ' + e.message);
+    } finally {
+      typing.classList.remove('active');
+      sendBtn.disabled = false;
+    }
+  }
+
+  inputEl.addEventListener('input', autoResize);
+  inputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      send();
+    }
+  });
+  sendBtn.addEventListener('click', send);
+})();
+</script>
+</body>
+</html>

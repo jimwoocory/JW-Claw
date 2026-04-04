@@ -1,0 +1,148 @@
+version: '3.8'
+
+volumes:
+  ragflow-data:
+  openclaw-data:
+  astrbot-data:
+
+networks:
+  openclaw-network:
+    driver: bridge
+
+services:
+  # Star Office UI - 像素风格状态看板
+  star-office-ui:
+    build:
+      context: ./Star-Office-UI
+      dockerfile: Dockerfile
+    ports:
+      - "19000:19000"
+    volumes:
+      - openclaw-data:/app/data
+    environment:
+      - FLASK_SECRET_KEY=${FLASK_SECRET_KEY:-star-office-dev-secret-change-me}
+      - ASSET_DRAWER_PASS=${ASSET_DRAWER_PASS:-1234}
+      - AUTO_ROTATE_HOME_ON_PAGE_OPEN=${AUTO_ROTATE_HOME_ON_PAGE_OPEN:-0}
+    networks:
+      - openclaw-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:19000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Auto Crawler - 自动爬虫系统
+  auto-crawler:
+    build:
+      context: ./auto_crawler
+      dockerfile: Dockerfile
+    volumes:
+      - openclaw-data:/app/data
+    environment:
+      - TAVILY_API_KEY=${TAVILY_API_KEY}
+      - SEARCH_API_KEY=${SEARCH_API_KEY}
+    networks:
+      - openclaw-network
+    restart: unless-stopped
+
+  # RAGFlow - 知识检索增强生成系统
+  ragflow:
+    image: infiniflow/ragflow:v0.24.0
+    ports:
+      - "8080:80"
+    volumes:
+      - ragflow-data:/app/data
+    environment:
+      - SVR_HTTP_PORT=9380
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-ragflow123}
+      - MINIO_PASSWORD=${MINIO_PASSWORD:-ragflow123}
+      - DOC_ENGINE=elasticsearch
+      - ELASTICSEARCH_HOST=es01
+      - ELASTICSEARCH_PORT=9200
+      - MYSQL_HOST=mysql
+      - MINIO_HOST=minio
+    networks:
+      - openclaw-network
+    restart: unless-stopped
+    depends_on:
+      - es01
+      - mysql
+      - minio
+      - redis
+
+  # RAGFlow 依赖服务
+  es01:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
+    environment:
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+      - xpack.security.enabled=false
+    volumes:
+      - ragflow-data:/usr/share/elasticsearch/data
+    networks:
+      - openclaw-network
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_PASSWORD:-ragflow123}
+      - MYSQL_DATABASE=ragflow
+    volumes:
+      - ragflow-data:/var/lib/mysql
+    networks:
+      - openclaw-network
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    command: server /data
+    environment:
+      - MINIO_ROOT_USER=minio
+      - MINIO_ROOT_PASSWORD=${MINIO_PASSWORD:-ragflow123}
+    volumes:
+      - ragflow-data:/data
+    networks:
+      - openclaw-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.0
+    command: redis-server --requirepass infini_rag_flow
+    networks:
+      - openclaw-network
+    restart: unless-stopped
+
+  # AstrBot - QQ 机器人
+  astrbot:
+    build:
+      context: .
+      dockerfile: Dockerfile.astrbot
+    ports:
+      - "6185:6185"
+    volumes:
+      - astrbot-data:/app/data
+      - openclaw-data:/app/openclaw-data
+    environment:
+      - ASTRBOT_CONFIG=${ASTRBOT_CONFIG:-cmd_config.json}
+      - OPENCLAW_API_URL=${OPENCLAW_API_URL:-http://star-office-ui:19000}
+    networks:
+      - openclaw-network
+    restart: unless-stopped
+
+  # OpenClaw Core - 核心增强模块
+  openclaw-core:
+    build:
+      context: ./openclaw_core
+      dockerfile: Dockerfile
+    volumes:
+      - openclaw-data:/app/data
+    environment:
+      - OPENCLAW_WORKSPACE=/app/data/workspace
+      - GATEWAY_PORT=18789
+    ports:
+      - "18789:18789"
+    networks:
+      - openclaw-network
+    restart: unless-stopped

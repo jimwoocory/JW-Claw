@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Openclaw MCP 功能清单</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        h2 {
+            color: #764ba2;
+            margin: 30px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            font-size: 1.6em;
+        }
+        h3 {
+            color: #555;
+            margin: 20px 0 10px;
+            font-size: 1.3em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #f8f9ff;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .file-path {
+            background: #f4f4f4;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9em;
+            color: #e83e8c;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9em;
+        }
+        .code-block code {
+            color: #a6e22e;
+        }
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-empty {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .summary-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .summary-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .summary-number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+        .summary-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        .section {
+            background: #fafbfc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        .tree {
+            font-family: 'Monaco', 'Menlo', monospace;
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .tree .folder {
+            color: #fd971f;
+        }
+        .tree .file {
+            color: #a6e22e;
+        }
+        .note {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .note strong {
+            color: #1976D2;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            color: #666;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            table {
+                font-size: 0.85em;
+            }
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📦 Openclaw MCP 功能清单</h1>
+        <p class="subtitle">完整的 Openclaw 项目 MCP 相关内容整理</p>
+
+        <div class="summary-card">
+            <h3 style="color: white; border: none; margin-top: 0;">📊 总体统计</h3>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-number">2</div>
+                    <div class="summary-label">配置文件</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-number">3</div>
+                    <div class="summary-label">服务器文件</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-number">11</div>
+                    <div class="summary-label">API 端点</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-number">15+</div>
+                    <div class="summary-label">UI 组件</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-number">3</div>
+                    <div class="summary-label">文档</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-number">1</div>
+                    <div class="summary-label">内置工具</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="note">
+            <strong>⚠️ 当前状态：</strong> 你的 mcp_server.json 配置文件是空的，没有配置任何 MCP 服务器。
+        </div>
+
+        <h2>1️⃣ 配置文件</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>文件路径</th>
+                    <th>说明</th>
+                    <th>状态</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="file-path">data/mcp_server.json</span></td>
+                    <td>MCP 服务器配置</td>
+                    <td><span class="status-badge status-empty">空</span></td>
+                </tr>
+                <tr>
+                    <td><span class="file-path">data.backup.20260329_165710/mcp_server.json</span></td>
+                    <td>备份配置</td>
+                    <td><span class="status-badge status-empty">空</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>2️⃣ RAGFlow MCP 服务器</h2>
+        
+        <div class="section">
+            <h3>📁 目录结构</h3>
+            <div class="tree">
+<span class="folder">ragflow/mcp/</span>
+├── <span class="folder">server/</span>
+│   └── <span class="file">server.py</span>          # MCP 服务器实现
+└── <span class="folder">client/</span>
+    ├── <span class="file">client.py</span>          # Python 客户端示例
+    └── <span class="file">streamable_http_client.py</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🛠️ 可用工具</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>工具名称</th>
+                        <th>功能</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ragflow_retrieval</strong></td>
+                        <td>从 RAGFlow 知识库检索相关文档片段</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>📋 ragflow_retrieval 工具参数</h3>
+            <div class="code-block"><code>{
+  "dataset_ids": [],        // 可选：知识库 ID 列表，不填则搜索所有
+  "document_ids": [],       // 可选：文档 ID 列表
+  "question": "",           // 必填：要搜索的问题
+  "page": 1,                // 可选：页码
+  "page_size": 10,          // 可选：每页结果数
+  "similarity_threshold": 0.2,  // 可选：相似度阈值
+  "vector_similarity_weight": 0.3,  // 可选：向量相似度权重
+  "keyword": false,         // 可选：启用关键词搜索
+  "top_k": 1024,            // 可选：考虑的最大结果数
+  "rerank_id": "",          // 可选：重排序模型 ID
+  "force_refresh": false    // 可选：强制刷新缓存
+}</code></div>
+        </div>
+
+        <div class="section">
+            <h3>🚀 启动方式</h3>
+            <div class="code-block"><code># Self-host 模式
+uv run mcp/server/server.py --host=127.0.0.1 --port=9382 \
+    --base-url=http://127.0.0.1:9380 \
+    --mode=self-host --api-key=ragflow-xxxxx
+
+# Host 模式
+uv run mcp/server/server.py --host=127.0.0.1 --port=9382 \
+    --base-url=http://127.0.0.1:9380 \
+    --mode=host</code></div>
+        </div>
+
+        <h2>3️⃣ MCP 后端 API</h2>
+        <p>文件位置：<span class="file-path">ragflow/api/apps/mcp_server_app.py</span></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>端点</th>
+                    <th>方法</th>
+                    <th>功能</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>/list</td>
+                    <td>POST</td>
+                    <td>列出所有 MCP 服务器</td>
+                </tr>
+                <tr>
+                    <td>/detail</td>
+                    <td>GET</td>
+                    <td>获取 MCP 服务器详情</td>
+                </tr>
+                <tr>
+                    <td>/create</td>
+                    <td>POST</td>
+                    <td>创建 MCP 服务器</td>
+                </tr>
+                <tr>
+                    <td>/update</td>
+                    <td>POST</td>
+                    <td>更新 MCP 服务器</td>
+                </tr>
+                <tr>
+                    <td>/rm</td>
+                    <td>POST</td>
+                    <td>删除 MCP 服务器</td>
+                </tr>
+                <tr>
+                    <td>/import</td>
+                    <td>POST</td>
+                    <td>批量导入 MCP 服务器</td>
+                </tr>
+                <tr>
+                    <td>/export</td>
+                    <td>POST</td>
+                    <td>批量导出 MCP 服务器</td>
+                </tr>
+                <tr>
+                    <td>/list_tools</td>
+                    <td>POST</td>
+                    <td>列出 MCP 服务器的工具</td>
+                </tr>
+                <tr>
+                    <td>/test_tool</td>
+                    <td>POST</td>
+                    <td>测试 MCP 工具调用</td>
+                </tr>
+                <tr>
+                    <td>/cache_tools</td>
+                    <td>POST</td>
+                    <td>缓存 MCP 工具</td>
+                </tr>
+                <tr>
+                    <td>/test_mcp</td>
+                    <td>POST</td>
+                    <td>测试 MCP 服务器连接</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>4️⃣ MCP 工具调用连接层</h2>
+        <p>文件位置：<span class="file-path">ragflow/common/mcp_tool_call_conn.py</span></p>
+        <div class="section">
+            <h3>核心组件</h3>
+            <ul>
+                <li><strong>MCPToolCallSession</strong> - MCP 工具调用会话管理</li>
+                <li><strong>支持两种传输方式</strong>：
+                    <ul>
+                        <li>SSE（Server-Sent Events）</li>
+                        <li>Streamable HTTP</li>
+                    </ul>
+                </li>
+                <li><strong>会话管理</strong>：自动创建、关闭、超时处理</li>
+            </ul>
+        </div>
+
+        <h2>5️⃣ Web UI 界面</h2>
+        
+        <div class="section">
+            <h3>📁 组件文件</h3>
+            <div class="tree">
+<span class="folder">ragflow/web/src/pages/user-setting/mcp/</span>
+├── <span class="file">index.tsx</span>                    # 主页面
+├── <span class="file">mcp-card.tsx</span>                 # MCP 服务器卡片
+├── <span class="file">mcp-operation.tsx</span>            # 操作按钮
+├── <span class="file">edit-mcp-dialog.tsx</span>          # 编辑对话框
+├── <span class="file">edit-mcp-form.tsx</span>            # 编辑表单
+├── <span class="folder">import-mcp-dialog/</span>           # 导入对话框
+│   ├── <span class="file">index.tsx</span>
+│   └── <span class="file">import-mcp-form.tsx</span>
+├── <span class="file">tool-card.tsx</span>                # 工具卡片
+├── <span class="file">use-edit-mcp.ts</span>              # 编辑 Hook
+├── <span class="file">use-import-mcp.ts</span>            # 导入 Hook
+├── <span class="file">use-export-mcp.ts</span>            # 导出 Hook
+└── <span class="file">use-bulk-operate-mcp.tsx</span>     # 批量操作 Hook
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🎨 UI 功能</h3>
+            <ul>
+                <li>✅ 添加 MCP 服务器</li>
+                <li>✅ 编辑 MCP 服务器</li>
+                <li>✅ 删除 MCP 服务器</li>
+                <li>✅ 批量管理（选择、删除、导出）</li>
+                <li>✅ 导入/导出配置</li>
+                <li>✅ 搜索功能</li>
+                <li>✅ 工具列表展示</li>
+                <li>✅ 测试连接</li>
+            </ul>
+        </div>
+
+        <h2>6️⃣ Agent 集成</h2>
+        
+        <div class="section">
+            <h3>📁 相关文件</h3>
+            <div class="tree">
+<span class="folder">ragflow/web/src/pages/agent/</span>
+├── <span class="folder">form/tool-form/mcp-form/</span>     # Agent 工具表单中的 MCP
+│   ├── <span class="file">index.tsx</span>
+│   ├── <span class="file">mcp-card.tsx</span>
+│   ├── <span class="file">use-values.ts</span>
+│   └── <span class="file">use-watch-change.ts</span>
+├── <span class="folder">form/agent-form/tool-popover/</span>
+│   ├── <span class="file">index.tsx</span>
+│   ├── <span class="file">tool-command.tsx</span>
+│   └── <span class="file">use-update-mcp.ts</span>
+├── <span class="folder">hooks/</span>
+│   ├── <span class="file">use-is-mcp.ts</span>
+│   └── <span class="file">use-find-mcp-by-id.ts</span>
+└── <span class="folder">canvas/node/</span>
+    └── <span class="file">tool-node.tsx</span>
+            </div>
+        </div>
+
+        <h2>7️⃣ 数据库模型</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>文件</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="file-path">ragflow/internal/entity/mcp.go</span></td>
+                    <td>Go 语言 MCP 实体定义</td>
+                </tr>
+                <tr>
+                    <td><span class="file-path">ragflow/web/src/interfaces/database/mcp-server.ts</span></td>
+                    <td>TypeScript MCP 服务器接口</td>
+                </tr>
+                <tr>
+                    <td><span class="file-path">ragflow/web/src/interfaces/database/mcp.ts</span></td>
+                    <td>TypeScript MCP 接口</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>8️⃣ 文档</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>文件</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="file-path">ragflow/docs/develop/mcp/launch_mcp_server.md</span></td>
+                    <td>启动 MCP 服务器指南</td>
+                </tr>
+                <tr>
+                    <td><span class="file-path">ragflow/docs/develop/mcp/mcp_tools.md</span></td>
+                    <td>MCP 工具说明</td>
+                </tr>
+                <tr>
+                    <td><span class="file-path">ragflow/docs/develop/mcp/mcp_client_example.md</span></td>
+                    <td>MCP 客户端示例</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>9️⃣ 服务层</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>文件</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="file-path">ragflow/api/db/services/mcp_server_service.py</span></td>
+                    <td>MCP 服务器数据库服务</td>
+                </tr>
+                <tr>
+                    <td><span class="file-path">ragflow/web/src/services/mcp-server-service.ts</span></td>
+                    <td>MCP 服务器前端服务</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>🔟 测试文件</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>文件</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="file-path">ragflow/test/testcases/test_web_api/test_mcp_server_app/test_mcp_server_app_unit.py</span></td>
+                    <td>MCP 服务器 API 单元测试</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>📊 完整统计</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>类别</th>
+                    <th>数量</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>配置文件</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>服务器实现</td>
+                    <td>3 个文件</td>
+                </tr>
+                <tr>
+                    <td>后端 API</td>
+                    <td>11 个端点</td>
+                </tr>
+                <tr>
+                    <td>Web UI 组件</td>
+                    <td>15+ 个文件</td>
+                </tr>
+                <tr>
+                    <td>Agent 集成</td>
+                    <td>10+ 个文件</td>
+                </tr>
+                <tr>
+                    <td>文档</td>
+                    <td>3 篇</td>
+                </tr>
+                <tr>
+                    <td>数据库模型</td>
+                    <td>3 个文件</td>
+                </tr>
+                <tr>
+                    <td>服务层</td>
+                    <td>2 个文件</td>
+                </tr>
+                <tr>
+                    <td>测试</td>
+                    <td>1 个文件</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer">
+            <p>📅 生成时间：2026年4月1日</p>
+            <p>📁 项目路径：/Users/dianchi/Openclaw</p>
+        </div>
+    </div>
+</body>
+</html>

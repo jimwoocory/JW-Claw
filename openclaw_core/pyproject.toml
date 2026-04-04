@@ -1,0 +1,16 @@
+[project]
+name = "openclaw-core"
+version = "1.0.0"
+description = "Openclaw Core - 基于 Claude Code 架构的增强模块"
+authors = [
+    { name = "OpenClaw Team", email = "team@openclaw.ai" }
+]
+license = { file = "LICENSE" }
+readme = "README.md"
+dependencies = [
+    "python>=3.10"
+]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"

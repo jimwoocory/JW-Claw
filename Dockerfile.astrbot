@@ -1,0 +1,19 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# 复制 AstrBot 相关文件到工作目录根目录
+COPY data/ .
+COPY .astrbot .
+COPY astrbot.lock .
+COPY fix_bom.py .
+COPY fix_bom_forced.py .
+
+# 升级 pip 并安装最新版本的 AstrBot，清理 BOM
+RUN pip install --upgrade pip && \
+    pip install --upgrade astrbot && \
+    python fix_bom.py && \
+    python fix_bom_forced.py
+
+# 启动服务
+CMD ["astrbot", "run"]
