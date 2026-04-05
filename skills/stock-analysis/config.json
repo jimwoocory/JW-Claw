@@ -1,0 +1,63 @@
+{
+  "use_mock_data": true,
+  "risk_free_rate": 0.03,
+  "market_return": 0.08,
+  "default_discount_rate": 0.1,
+  "default_forecast_period": 5,
+  "default_terminal_growth": 0.03,
+  "watchlist": [
+    "600519",
+    "000858",
+    "002594",
+    "300750",
+    "601318",
+    "600036",
+    "601899",
+    "000001",
+    "601888",
+    "600900"
+  ],
+  "industries": [
+    "消费",
+    "新能源",
+    "金融",
+    "有色",
+    "科技",
+    "医疗",
+    "公用事业"
+  ],
+  "data_sources": {
+    "tushare": {
+      "name": "tushare",
+      "enabled": true,
+      "api_key": null,
+      "timeout": 30,
+      "cache_enabled": true,
+      "cache_ttl": 3600
+    },
+    "akshare": {
+      "name": "akshare",
+      "enabled": true,
+      "api_key": null,
+      "timeout": 30,
+      "cache_enabled": true,
+      "cache_ttl": 3600
+    },
+    "yfinance": {
+      "name": "yfinance",
+      "enabled": false,
+      "api_key": null,
+      "timeout": 30,
+      "cache_enabled": true,
+      "cache_ttl": 3600
+    },
+    "mock": {
+      "name": "mock",
+      "enabled": true,
+      "api_key": null,
+      "timeout": 10,
+      "cache_enabled": false,
+      "cache_ttl": 0
+    }
+  }
+}

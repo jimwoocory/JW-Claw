@@ -1,4 +1,4 @@
-{
+﻿{
   "config_version": 2,
   "platform_settings": {
     "unique_session": false,
@@ -126,7 +126,6 @@
       "custom_extra_body": {},
       "max_context_tokens": 0
     },
-
     {
       "id": "nvidia/nvidia/nemotron-3-super-120b-a12b",
       "enable": true,
@@ -311,7 +310,7 @@
   "dashboard": {
     "enable": true,
     "username": "Dianchi.boss",
-    "password": "5f3319249d1067792c0cc8b0a4a415e0",
+    "password": "1c28adf166b4b0f7c09e800c8f87c958",
     "jwt_secret": "7138ac83c3625015ddd889463e9ed1faa9d0e91d38af1d1d25cee9bd52d20273",
     "host": "0.0.0.0",
     "port": 6185,

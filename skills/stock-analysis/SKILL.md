@@ -4,13 +4,41 @@ name: Stock &amp; Financial Analysis
 description: &gt;
   This skill should be used when the user asks for stock market analysis, financial data analysis, investment recommendations,
   technical analysis, fundamental analysis, risk assessment, or any finance-related inquiries. Trigger phrases: &quot;stock analysis&quot;,
-  &quot;market analysis&quot;, &quot;financial analysis&quot;, &quot;investment advice&quot;, &quot;technical analysis&quot;, &quot;fundamental analysis&quot;, &quot;stock recommendation&quot;.
-version: 1.0.0
+  &quot;market analysis&quot;, &quot;financial analysis&quot;, &quot;investment advice&quot;, &quot;technical analysis&quot;, &quot;fundamental analysis&quot;, &quot;stock recommendation&quot;,
+  &quot;DCF valuation&quot;, &quot;PESTEL analysis&quot;, &quot;Porter five forces&quot;, &quot;balance sheet&quot;, &quot;cash flow&quot;, &quot;income statement&quot;.
+version: 2.0.0
 ---
 
 # 股票与金融分析技能
 
 专业的股票市场与金融数据分析技能，涵盖股票数据获取、技术分析、基本面分析、风险评估、投资建议等全方位金融决策支持。
+
+---
+
+## 子代理系统架构
+
+本技能采用多代理协作架构，包含以下专业子代理：
+
+### 子代理列表
+
+| 子代理名称 | 中文名称 | 职责描述 |
+|-----------|---------|---------|
+| **asset_valuator** | 资产评估师 | 评估企业资产价值，包括有形资产和无形资产 |
+| **balance_sheet_fetcher** | 资产负债表获取器 | 获取和解析公司资产负债表数据 |
+| **cash_flow_statement_fetcher** | 现金流量表获取器 | 获取和解析公司现金流量表数据 |
+| **core_operating_data_fetcher** | 核心运营数据获取器 | 获取公司核心运营指标数据 |
+| **dcf_valuator** | DCF估值师 | 执行贴现现金流估值分析 |
+| **economic_model_analyst** | 经济模型分析师 | 经济模型分析与宏观经济预测 |
+| **financial_report_collector** | 财务报告收集器 | 收集和整合各类财务报告 |
+| **income_statement_fetcher** | 利润表获取器 | 获取和解析公司利润表数据 |
+| **math_calculator** | 数学计算器 | 处理复杂财务计算和数学运算 |
+| **pestel_analyst** | PESTEL分析师 | 宏观环境分析（政治、经济、社会、技术、环境、法律） |
+| **porter_five_forces_analyst** | 波特五力分析师 | 行业竞争格局分析 |
+| **stock_quote_fetcher** | 股票行情获取器 | 获取实时股票行情和历史数据 |
+
+---
+
+## 核心功能
 
 ---
 
@@ -406,5 +434,156 @@ version: 1.0.0
 - 风险偏好：[保守/稳健/进取]
 - 投资期限：[期限]
 - 需要包含：股票选择、仓位配置、风险分析、收益预期、风险提示
+```
+
+---
+
+## 子代理协作工作流程
+
+### 完整股票分析流程
+
+```
+用户查询
+    ↓
+[stock_quote_fetcher] 获取实时行情和历史数据
+    ↓
+    ├─→ [balance_sheet_fetcher] 获取资产负债表
+    ├─→ [income_statement_fetcher] 获取利润表
+    └─→ [cash_flow_statement_fetcher] 获取现金流量表
+    ↓
+[financial_report_collector] 整合所有财务数据
+    ↓
+[core_operating_data_fetcher] 提取核心运营指标
+    ↓
+    ├─→ [asset_valuator] 资产评估
+    └─→ [dcf_valuator] DCF估值分析
+    ↓
+    ├─→ [pestel_analyst] 宏观环境分析
+    ├─→ [porter_five_forces_analyst] 行业竞争分析
+    └─→ [economic_model_analyst] 经济模型分析
+    ↓
+[math_calculator] 执行复杂财务计算
+    ↓
+输出完整投资研究报告
+```
+
+### 子代理调用示例
+
+#### 示例 1: 基础财务数据获取
+```python
+# 调用资产负债表获取器
+result = balance_sheet_fetcher.execute(stock_code="AAPL")
+# 返回：资产负债表数据结构
+
+# 调用利润表获取器
+result = income_statement_fetcher.execute(stock_code="AAPL")
+# 返回：利润表数据结构
+
+# 调用现金流量表获取器
+result = cash_flow_statement_fetcher.execute(stock_code="AAPL")
+# 返回：现金流量表数据结构
+```
+
+#### 示例 2: 估值分析
+```python
+# DCF估值
+valuation_result = dcf_valuator.execute(
+    stock_code="AAPL",
+    forecast_period=5,
+    terminal_growth_rate=0.03,
+    discount_rate=0.1
+)
+# 返回：DCF估值结果，包括内在价值、敏感性分析等
+
+# 资产评估
+asset_value = asset_valuator.execute(
+    balance_sheet_data=balance_data,
+    include_intangibles=True
+)
+# 返回：资产估值详情
+```
+
+#### 示例 3: 战略分析
+```python
+# PESTEL分析
+pestel_report = pestel_analyst.execute(
+    industry="technology",
+    region="global"
+)
+# 返回：政治、经济、社会、技术、环境、法律六大维度分析
+
+# 波特五力分析
+porter_report = porter_five_forces_analyst.execute(
+    industry="semiconductor",
+    company="NVDA"
+)
+# 返回：供应商议价能力、购买者议价能力、新进入者威胁、替代品威胁、同业竞争程度分析
+```
+
+---
+
+## 子代理配置
+
+### 子代理基类接口
+
+所有子代理实现以下统一接口：
+
+```python
+class BaseSubAgent:
+    def __init__(self, config: Dict = None):
+        pass
+    
+    def execute(self, **kwargs) -&gt; Dict:
+        pass
+    
+    def validate_input(self, **kwargs) -&gt; bool:
+        pass
+    
+    def get_capabilities(self) -&gt; List[str]:
+        pass
+```
+
+### 数据格式规范
+
+所有子代理返回标准化数据格式：
+
+```python
+{
+    "success": bool,
+    "data": Any,
+    "metadata": {
+        "timestamp": str,
+        "source": str,
+        "version": str
+    },
+    "errors": List[str]
+}
+```
+
+---
+
+## 使用 ClawTeam 集成
+
+可以使用 ClawTeam 来协调这些子代理：
+
+```bash
+# 创建股票分析团队
+clawteam team spawn-team stock-analysis -d "Analyze investment value of stocks" -n coordinator
+
+# 创建任务链
+clawteam task create stock-analysis "Fetch stock quote" -o stock_quote_fetcher
+clawteam task create stock-analysis "Fetch balance sheet" -o balance_sheet_fetcher --blocked-by &lt;quote-task-id&gt;
+clawteam task create stock-analysis "Fetch income statement" -o income_statement_fetcher --blocked-by &lt;quote-task-id&gt;
+clawteam task create stock-analysis "Fetch cash flow" -o cash_flow_statement_fetcher --blocked-by &lt;quote-task-id&gt;
+clawteam task create stock-analysis "DCF valuation" -o dcf_valuator --blocked-by &lt;financial-tasks&gt;
+clawteam task create stock-analysis "PESTEL analysis" -o pestel_analyst --blocked-by &lt;quote-task-id&gt;
+
+# 生成代理
+clawteam spawn -t stock-analysis -n stock_quote_fetcher --task "Fetch real-time stock data for {ticker}"
+clawteam spawn -t stock-analysis -n balance_sheet_fetcher --task "Retrieve balance sheet data"
+clawteam spawn -t stock-analysis -n dcf_valuator --task "Perform DCF valuation analysis"
+
+# 监控进度
+clawteam board show stock-analysis
 ```
 

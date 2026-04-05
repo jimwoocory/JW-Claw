@@ -114,22 +114,22 @@ services:
       - openclaw-network
     restart: unless-stopped
 
-  # AstrBot - QQ 机器人
-  astrbot:
-    build:
-      context: .
-      dockerfile: Dockerfile.astrbot
-    ports:
-      - "6185:6185"
-    volumes:
-      - astrbot-data:/app/data
-      - openclaw-data:/app/openclaw-data
-    environment:
-      - ASTRBOT_CONFIG=${ASTRBOT_CONFIG:-cmd_config.json}
-      - OPENCLAW_API_URL=${OPENCLAW_API_URL:-http://star-office-ui:19000}
-    networks:
-      - openclaw-network
-    restart: unless-stopped
+  # AstrBot - QQ 机器人 (已禁用 - 请在本地直接运行 astrbot 命令)
+  # astrbot:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.astrbot
+  #   ports:
+  #     - "6185:6185"
+  #   volumes:
+  #     - astrbot-data:/app/data
+  #     - openclaw-data:/app/openclaw-data
+  #   environment:
+  #     - ASTRBOT_CONFIG=${ASTRBOT_CONFIG:-cmd_config.json}
+  #     - OPENCLAW_API_URL=${OPENCLAW_API_URL:-http://star-office-ui:19000}
+  #   networks:
+  #     - openclaw-network
+  #   restart: unless-stopped
 
   # OpenClaw Core - 核心增强模块
   openclaw-core:
