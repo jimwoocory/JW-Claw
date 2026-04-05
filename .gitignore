@@ -34,3 +34,14 @@ astrbot-data/
 *.bak
 .openclaw.backup*/
 
+# 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+
+# 数据库文件
+*.db
+*.db-shm
+*.db-wal
+
