@@ -146,16 +146,27 @@ class MarketingOpenCLIPlugin(star.Star):
             yield event.plain_result("警告: OpenCLI未安装，请先运行: npm install -g @jackwener/opencli")
             return
 
-        yield event.plain_result(f"🔍 正在搜索热点话题: {topic}...\n\n(这是一个示例，实际使用时会调用OpenCLI搜索)")
+        yield event.plain_result(f"🔍 正在搜索热点话题: {topic}...")
+
+        _r1 = run_opencli_command("hackernews top --limit 5")
+        _r2 = run_opencli_command("google news --limit 3")
+        _live = _r1["success"] or _r2["success"]
+        _trim = lambda t, n=5: "\n".join([l for l in t.splitlines() if l.strip()][:n])
+        if _live:
+            _parts = []
+            if _r1["success"]: _parts.append("Hacker News:\n" + _trim(_r1["output"]))
+            if _r2["success"]: _parts.append("Google News:\n" + _trim(_r2["output"]))
+            _data_block = "\n\n".join(_parts)
+            _source = "📡 实时数据 (live)"
+        else:
+            _data_block = "搜索暂不可用: " + (_r1.get("error") or _r2.get("error") or "未知")
+            _source = "⚠️ 实时搜索失败 (fallback)"
 
         response = f"""🎯 热点营销策划 - {topic}
 
 📊 第一步: 热点数据收集
-[正在调用 OpenCLI 搜索热点话题...]
-→ Hacker News 相关话题
-→ Google News 最新报道
-→ Wikipedia 背景信息
-→ 社交媒体讨论热度
+{_source}
+{_data_block}
 
 📈 第二步: 热点分析
 [正在分析热点趋势...]
@@ -192,7 +203,7 @@ class MarketingOpenCLIPlugin(star.Star):
    - 监测指标
    - 优化方案
 
-💡 提示: 这是一个示例框架，实际使用时会结合OpenCLI的真实搜索结果生成专业的营销方案！"""
+{"" if _live else "⚠️ 实时搜索失败，以上为框架参考"}"""
         yield event.plain_result(response)
 
     @filter.command("mtoc_competitor")
@@ -219,17 +230,27 @@ class MarketingOpenCLIPlugin(star.Star):
             yield event.plain_result("警告: OpenCLI未安装，请先运行: npm install -g @jackwener/opencli")
             return
 
-        yield event.plain_result(f"🔍 正在搜索竞品信息: {brand}...\n\n(这是一个示例，实际使用时会调用OpenCLI搜索)")
+        yield event.plain_result(f"🔍 正在搜索竞品信息: {brand}...")
+
+        _r1 = run_opencli_command("google search " + brand)
+        _r2 = run_opencli_command("wikipedia search " + brand)
+        _live = _r1["success"] or _r2["success"]
+        _trim = lambda t, n=5: "\n".join([l for l in t.splitlines() if l.strip()][:n])
+        if _live:
+            _parts = []
+            if _r1["success"]: _parts.append("Google:\n" + _trim(_r1["output"]))
+            if _r2["success"]: _parts.append("Wikipedia:\n" + _trim(_r2["output"]))
+            _data_block = "\n\n".join(_parts)
+            _source = "📡 实时数据 (live)"
+        else:
+            _data_block = "搜索暂不可用: " + (_r1.get("error") or _r2.get("error") or "未知")
+            _source = "⚠️ 实时搜索失败 (fallback)"
 
         response = f"""🏢 竞品分析报告 - {brand}
 
 📊 第一步: 竞品信息收集
-[正在调用 OpenCLI 搜索竞品信息...]
-→ Wikipedia 品牌介绍
-→ Google 最新资讯
-→ 产品信息收集
-→ 用户评价分析
-→ 市场份额数据
+{_source}
+{_data_block}
 
 📈 第二步: 竞品分析
 [正在分析竞品优劣势...]
@@ -275,7 +296,7 @@ class MarketingOpenCLIPlugin(star.Star):
    - 预警机制
    - 快速响应方案
 
-💡 提示: 这是一个示例框架，实际使用时会结合OpenCLI的真实搜索结果生成专业的竞品分析报告！"""
+{"" if _live else "⚠️ 实时搜索失败，以上为框架参考"}"""
         yield event.plain_result(response)
 
     @filter.command("mtoc_news")
@@ -302,16 +323,27 @@ class MarketingOpenCLIPlugin(star.Star):
             yield event.plain_result("警告: OpenCLI未安装，请先运行: npm install -g @jackwener/opencli")
             return
 
-        yield event.plain_result(f"🔍 正在搜索行业新闻: {keyword}...\n\n(这是一个示例，实际使用时会调用OpenCLI搜索)")
+        yield event.plain_result(f"🔍 正在搜索行业新闻: {keyword}...")
+
+        _r1 = run_opencli_command("google news --limit 5")
+        _r2 = run_opencli_command("google search " + keyword)
+        _live = _r1["success"] or _r2["success"]
+        _trim = lambda t, n=5: "\n".join([l for l in t.splitlines() if l.strip()][:n])
+        if _live:
+            _parts = []
+            if _r1["success"]: _parts.append("Google News:\n" + _trim(_r1["output"]))
+            if _r2["success"]: _parts.append("搜索结果:\n" + _trim(_r2["output"]))
+            _data_block = "\n\n".join(_parts)
+            _source = "📡 实时数据 (live)"
+        else:
+            _data_block = "搜索暂不可用: " + (_r1.get("error") or _r2.get("error") or "未知")
+            _source = "⚠️ 实时搜索失败 (fallback)"
 
         response = f"""📰 新闻营销方案 - {keyword}
 
 📊 第一步: 新闻收集
-[正在调用 OpenCLI 搜索行业新闻...]
-→ Google News 头条
-→ Reuters 相关报道
-→ 行业媒体资讯
-→ 社交媒体讨论
+{_source}
+{_data_block}
 
 📈 第二步: 新闻分析
 [正在分析新闻热点...]
@@ -353,7 +385,7 @@ class MarketingOpenCLIPlugin(star.Star):
    - 舆论监测
    - 应急预案
 
-💡 提示: 这是一个示例框架，实际使用时会结合OpenCLI的真实搜索结果生成专业的新闻营销方案！"""
+{"" if _live else "⚠️ 实时搜索失败，以上为框架参考"}"""
         yield event.plain_result(response)
 
     @filter.command("mtoc_data")
@@ -380,17 +412,27 @@ class MarketingOpenCLIPlugin(star.Star):
             yield event.plain_result("警告: OpenCLI未安装，请先运行: npm install -g @jackwener/opencli")
             return
 
-        yield event.plain_result(f"🔍 正在收集市场数据: {topic}...\n\n(这是一个示例，实际使用时会调用OpenCLI搜索)")
+        yield event.plain_result(f"🔍 正在收集市场数据: {topic}...")
+
+        _r1 = run_opencli_command("google search " + topic)
+        _r2 = run_opencli_command("wikipedia search " + topic)
+        _live = _r1["success"] or _r2["success"]
+        _trim = lambda t, n=5: "\n".join([l for l in t.splitlines() if l.strip()][:n])
+        if _live:
+            _parts = []
+            if _r1["success"]: _parts.append("Google:\n" + _trim(_r1["output"]))
+            if _r2["success"]: _parts.append("Wikipedia:\n" + _trim(_r2["output"]))
+            _data_block = "\n\n".join(_parts)
+            _source = "📡 实时数据 (live)"
+        else:
+            _data_block = "搜索暂不可用: " + (_r1.get("error") or _r2.get("error") or "未知")
+            _source = "⚠️ 实时搜索失败 (fallback)"
 
         response = f"""📊 数据收集与分析报告 - {topic}
 
 📊 第一步: 数据收集
-[正在调用 OpenCLI 收集多源数据...]
-→ Google 搜索结果
-→ Wikipedia 背景资料
-→ 行业报告数据
-→ 新闻报道信息
-→ 社交媒体讨论
+{_source}
+{_data_block}
 
 📈 第二步: 数据整理
 [正在整理和清洗数据...]
@@ -452,7 +494,7 @@ class MarketingOpenCLIPlugin(star.Star):
    - 资源配置
    - 实施路线图
 
-💡 提示: 这是一个示例框架，实际使用时会结合OpenCLI的真实搜索结果生成专业的数据收集与分析报告！"""
+{"" if _live else "⚠️ 实时搜索失败，以上为框架参考"}"""
         yield event.plain_result(response)
 
     @filter.command("mtoc_demo")
@@ -475,4 +517,3 @@ class MarketingOpenCLIPlugin(star.Star):
 查看帮助: /mtoc_help
 查看关于: /mtoc_about"""
         yield event.plain_result(demo_text)
-
