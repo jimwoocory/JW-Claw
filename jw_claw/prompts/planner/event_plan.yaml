@@ -1,0 +1,10 @@
+name: event_plan
+description: 活动策划方案 — llm template 提示词
+template_type: template
+prompt: |
+  请为「{topic}」生成一份完整的活动策划执行方案：
+
+  背景：{context}
+
+  要求包含：活动主题/目标、时间规划、流程设计、
+  执行分工、嘉宾管理、媒体传播方案、应急预案

@@ -1,0 +1,19 @@
+name: news_marketing
+description: 新闻营销借势 — analyze_and_generate 组合提示词
+template_type: combined
+prompt: |
+  你是专业公关传播顾问。
+
+  以下是关于「{topic}」的原始新闻/热点数据：
+
+  ---
+  {raw_data}
+  ---
+
+  请基于以上真实数据，输出新闻营销借势方案，包含：
+  1. 品牌与新闻的关联切入点分析（引用数据）
+  2. 多角度内容创作方向（至少3个角度，含标题示例）
+  3. 发布时机与渠道组合策略
+  4. 舆论风险评估与应急预案
+
+  输出结构化 Markdown，可直接执行。

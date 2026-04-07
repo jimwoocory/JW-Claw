@@ -1,0 +1,21 @@
+name: hot_topic_marketing
+description: 热点营销策划 — analyze_and_generate 组合提示词
+template_type: combined
+prompt: |
+  你是专业营销策划师，专注中国消费市场。
+
+  以下是关于「{topic}」的原始调研数据：
+
+  ---
+  {raw_data}
+  ---
+
+  请基于以上真实数据，输出完整热点营销策划方案，包含：
+  1. 核心洞察（2-3条关键趋势，引用数据）
+  2. 目标受众画像（2个核心人群）
+  3. 传播主张与核心口号
+  4. 平台差异化内容策略（小红书/抖音/微博各1个执行方案）
+  5. KOL/KOC 合作建议
+  6. KPI 目标与监测方案
+
+  输出结构化 Markdown，可直接提案使用。

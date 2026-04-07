@@ -1,0 +1,10 @@
+name: pr_material
+description: 公关材料包 — llm template 提示词
+template_type: template
+prompt: |
+  请为「{topic}」生成一套公关材料包：
+
+  背景：{context}
+
+  包含：新闻稿（标题+全文）、媒体沟通要点、危机应对声明模板、
+  采访问题预设 Q&A（至少5组）

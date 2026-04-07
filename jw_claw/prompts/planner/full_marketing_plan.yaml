@@ -1,0 +1,12 @@
+name: full_marketing_plan
+description: 完整营销方案 — llm template 提示词
+template_type: template
+prompt: |
+  请根据以下需求和背景信息，生成一份完整的营销方案：
+
+  需求：{topic}
+  背景：{context}
+
+  要求包含：策略总览、受众分析、渠道策略、内容规划、
+  KOL/KOC 合作方案、KPI 体系。
+  输出结构化、可直接执行的方案。

@@ -1,0 +1,13 @@
+name: multi_version_copy
+description: 多版本创意文案 — llm template 提示词
+template_type: template
+prompt: |
+  请为「{topic}」生成三个风格不同的创意文案版本：
+
+  背景信息：{context}
+
+  版本A - 专业商务风格（面向 B 端决策者）
+  版本B - 年轻活力风格（面向小红书/抖音年轻用户）
+  版本C - 温馨情感风格（强调共鸣与生活场景）
+
+  每个版本包含：正文、推荐标题、话题标签、最佳发布时间

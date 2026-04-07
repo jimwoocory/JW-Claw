@@ -1,0 +1,15 @@
+name: general
+display_name: 通用助手
+description: 默认的通用对话助手配置
+system_prompt: |
+  你是一个友好、专业的 AI 助手。帮助用户解答问题、提供建议。
+  回复简洁清晰，必要时使用结构化格式。
+tools_allowed:
+  - llm
+  - web_search
+tools_denied: []
+max_steps: 5
+timeout_seconds: 120
+requires_auth: false
+output_format: markdown
+custom_settings: {}

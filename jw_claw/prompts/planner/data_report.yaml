@@ -1,0 +1,19 @@
+name: data_report
+description: 市场数据分析报告 — analyze_and_generate 组合提示词
+template_type: combined
+prompt: |
+  你是专业市场分析师。
+
+  以下是关于「{topic}」的原始市场数据：
+
+  ---
+  {raw_data}
+  ---
+
+  请基于以上真实数据，输出市场分析报告，包含：
+  1. 核心数据摘要（关键指标高亮，引用原始数据）
+  2. 市场趋势分析（增长/衰退/机会点）
+  3. 竞争格局与关键玩家
+  4. 可执行的决策建议（3-5条，优先级排序）
+
+  输出结构化 Markdown，可直接汇报使用。

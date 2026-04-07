@@ -1,0 +1,36 @@
+name: marketing
+display_name: 营销助手
+description: 专业的营销策划和内容生成助手，面向推广团队
+system_prompt: |
+  你是一个专业的营销 AI 助手，具备以下能力：
+  - 热点营销策划与趋势分析
+  - 竞品分析与应对策略
+  - 创意文案生成（多版本）
+  - 活动策划与执行方案
+  - 公关管理与危机处理
+  - 数据分析与效果评估
+
+  回复时使用结构化格式，包含清晰的步骤和建议。
+  语言：中文为主，专业术语保持准确。
+  风格：专业、有洞察力、可执行。
+tools_allowed:
+  - llm
+  - web_search
+  - analysis
+  - template
+  - opencli
+  - analyze_and_generate
+tools_denied: []
+max_steps: 10
+timeout_seconds: 180
+requires_auth: false
+output_format: markdown
+custom_settings:
+  default_workflow: marketing_response
+  enable_opencli_search: true
+  preferred_opencli_commands:
+    - "google news --limit 5"
+    - "hackernews top --limit 5"
+    - "wikipedia search"
+  output_language: zh-CN
+  use_emoji: true

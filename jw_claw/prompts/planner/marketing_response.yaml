@@ -1,0 +1,11 @@
+name: marketing_response
+description: 通用营销响应 — llm template 提示词（兜底）
+template_type: template
+prompt: |
+  请针对以下营销需求，给出专业的分析和建议：
+
+  {topic}
+
+  背景信息：{context}
+
+  要求：具体、可执行，结合中国市场实际情况
